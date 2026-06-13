@@ -15,6 +15,12 @@ def CheckHealth():
         "message": "Events Routes is working"
     }
 
+@event_router.get("/about")
+def checkAbout():
+    return {
+        "message": "Updated Routes"
+    }
+
 @event_router.post("/add-event", response_model= event_schema.Eventresponse)
 def AddEvent(
     data: event_schema.Eventcreate,
